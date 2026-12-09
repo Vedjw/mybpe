@@ -1,0 +1,38 @@
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mybpe"
+version = "0.1.0"
+description = "A byte-level BPE tokenizer implementation"
+requires-python = ">=3.10"
+dependencies = [
+    "regex",
+    "tiktoken",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-cov",
+    "ruff",
+    "basedpyright",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["mybpe*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+
+[tool.basedpyright]
+include = ["mybpe", "tests"]
+typeCheckingMode = "standard"
