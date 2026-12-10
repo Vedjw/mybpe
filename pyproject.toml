@@ -18,6 +18,7 @@ dev = [
     "pytest-cov",
     "ruff",
     "mypy",
+    "types-regex",
 ]
 
 [tool.setuptools.packages.find]
