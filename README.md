@@ -4,6 +4,8 @@
 
 Explore how Byte Pair Encoding works, train your own tokenizer, or use pretrained GPT-2 and GPT-4 tokenizers.
 
+Inspired by Andrej Karpathy's [minbpe](https://github.com/karpathy/minbpe).
+
 ## ✨ Features
 
 - **Basic BPE** — Train a tokenizer from scratch.
@@ -16,11 +18,21 @@ Explore how Byte Pair Encoding works, train your own tokenizer, or use pretraine
 
 ## Installation
 
+Clone the repository and install the package:
+
 ```bash
 git clone https://github.com/Vedjw/mybpe.git
 cd mybpe
 
 python -m pip install -e .
+```
+
+### Development installation
+
+Install development dependencies:
+
+```bash
+python -m pip install -e ".[dev]"
 ```
 
 ## Quick Start
@@ -61,18 +73,12 @@ print(gpt4.encode(text))
 
 ## Testing
 
+The project includes 121 tests covering tokenizer training, encoding, decoding, Unicode handling, special tokens, and model persistence.
+
 Run the test suite:
 
 ```bash
 python -m pytest -v
-```
-
-Run linting and type checking:
-
-```bash
-ruff check .
-ruff format --check .
-basedpyright
 ```
 
 ## Project Structure
@@ -81,6 +87,7 @@ basedpyright
 mybpe/
 ├── mybpe/
 │   ├── __init__.py
+│   ├── py.typed
 │   ├── base.py
 │   ├── basic.py
 │   ├── factory.py
